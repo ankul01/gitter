@@ -28,8 +28,8 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 **Purpose**: Maven project, dependencies, shade JAR, package skeleton
 
 - [x] T001 Create `pom.xml` at repository root with `groupId` `com.gitter`, `artifactId` `gitter`, Java 21 release, dependencies Picocli 4.7.6, Gson 2.11.0, JUnit Jupiter 5.11+, `maven-surefire-plugin`, `maven-shade-plugin` with `Main-Class` `com.gitter.cli.GitterApplication`
-- [ ] T002 [P] Create empty package tree `src/main/java/com/gitter/cli/`, `command/`, `command/impl/`, `repo/`, `object/`, `error/` per `plan.md`
-- [ ] T003 [P] Create test package tree `src/test/java/com/gitter/command/`, `object/`, `integration/`, `support/`
+- [x] T002 [P] Create empty package tree `src/main/java/com/gitter/cli/`, `command/`, `command/impl/`, `repo/`, `object/`, `error/` per `plan.md`
+- [x] T003 [P] Create test package tree `src/test/java/com/gitter/command/`, `object/`, `integration/`, `support/`
 
 ---
 
