@@ -39,22 +39,22 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 
 **⚠️ CRITICAL**: User story phases MUST NOT start until T004–T019 are done
 
-- [ ] T004 Implement `GitterException` in `src/main/java/com/gitter/error/GitterException.java` plus subclasses `RepositoryNotFoundException.java`, `LockException.java`, `RefNotFoundException.java`, `InvalidObjectException.java` in the same package
-- [ ] T005 Implement `Hashing.java` in `src/main/java/com/gitter/object/Hashing.java` (SHA-256, lowercase hex object ids)
-- [ ] T006 Implement `ObjectType.java` enum in `src/main/java/com/gitter/object/ObjectType.java`
-- [ ] T007 Implement blob encode/decode and `Blob.java` record in `src/main/java/com/gitter/object/Blob.java` per `research.md` canonical format
-- [ ] T008 Implement tree encode/decode and `Tree.java` record in `src/main/java/com/gitter/object/Tree.java` per `research.md` text-line grammar
-- [ ] T009 Implement `Person.java` record in `src/main/java/com/gitter/object/Person.java` and `Commit.java` record with commit object serialization in `src/main/java/com/gitter/object/Commit.java`
-- [ ] T010 Implement `ObjectStore.java` in `src/main/java/com/gitter/object/ObjectStore.java` (read/write under `.gitter/objects/` with 2+62 hex path split)
-- [ ] T011 Implement immutable index records and `Index.java` in `src/main/java/com/gitter/repo/Index.java` (Gson load/save to `.gitter/index`, `version` field per `data-model.md`)
-- [ ] T012 Implement `Refs.java` in `src/main/java/com/gitter/repo/Refs.java` for `.gitter/HEAD` and `.gitter/refs/heads/<name>`
-- [ ] T013 Implement `RepositoryLock.java` in `src/main/java/com/gitter/repo/RepositoryLock.java` using `java.nio.channels.FileChannel` exclusive lock on `.gitter/gitter.lock`
-- [ ] T014 Implement `Repository.java` in `src/main/java/com/gitter/repo/Repository.java` (discover repo root from cwd, `init` layout, open for read/write, integrate lock for mutating operations)
-- [ ] T015 Implement `CommandContext.java` in `src/main/java/com/gitter/command/CommandContext.java` (cwd `Path`, stdout/stderr `PrintStream`, optional `Repository`)
-- [ ] T016 Implement `GitterCommand.java` in `src/main/java/com/gitter/command/GitterCommand.java` (execute with context; metadata for registry)
-- [ ] T017 Implement `CommandRegistry.java` in `src/main/java/com/gitter/command/CommandRegistry.java` (register all command names for help and tests)
-- [ ] T018 Implement `GitterApplication.java` in `src/main/java/com/gitter/cli/GitterApplication.java` (Picocli `@Command`, register eight subcommands — may delegate to stubs until story phases)
-- [ ] T019 Implement `CliTestSupport.java` in `src/test/java/com/gitter/support/CliTestSupport.java` (invoke `CommandLine`, capture stdout/stderr, regex helpers aligned with `contracts/cli-commands.md`)
+- [x] T004 Implement `GitterException` in `src/main/java/com/gitter/error/GitterException.java` plus subclasses `RepositoryNotFoundException.java`, `LockException.java`, `RefNotFoundException.java`, `InvalidObjectException.java` in the same package
+- [x] T005 Implement `Hashing.java` in `src/main/java/com/gitter/object/Hashing.java` (SHA-256, lowercase hex object ids)
+- [x] T006 Implement `ObjectType.java` enum in `src/main/java/com/gitter/object/ObjectType.java`
+- [x] T007 Implement blob encode/decode and `Blob.java` record in `src/main/java/com/gitter/object/Blob.java` per `research.md` canonical format
+- [x] T008 Implement tree encode/decode and `Tree.java` record in `src/main/java/com/gitter/object/Tree.java` per `research.md` text-line grammar
+- [x] T009 Implement `Person.java` record in `src/main/java/com/gitter/object/Person.java` and `Commit.java` record with commit object serialization in `src/main/java/com/gitter/object/Commit.java`
+- [x] T010 Implement `ObjectStore.java` in `src/main/java/com/gitter/object/ObjectStore.java` (read/write under `.gitter/objects/` with 2+62 hex path split)
+- [x] T011 Implement immutable index records and `Index.java` in `src/main/java/com/gitter/repo/Index.java` (Gson load/save to `.gitter/index`, `version` field per `data-model.md`)
+- [x] T012 Implement `Refs.java` in `src/main/java/com/gitter/repo/Refs.java` for `.gitter/HEAD` and `.gitter/refs/heads/<name>`
+- [x] T013 Implement `RepositoryLock.java` in `src/main/java/com/gitter/repo/RepositoryLock.java` using `java.nio.channels.FileChannel` exclusive lock on `.gitter/gitter.lock`
+- [x] T014 Implement `Repository.java` in `src/main/java/com/gitter/repo/Repository.java` (discover repo root from cwd, `init` layout, open for read/write, integrate lock for mutating operations)
+- [x] T015 Implement `CommandContext.java` in `src/main/java/com/gitter/command/CommandContext.java` (cwd `Path`, stdout/stderr `PrintStream`, optional `Repository`)
+- [x] T016 Implement `GitterCommand.java` in `src/main/java/com/gitter/command/GitterCommand.java` (execute with context; metadata for registry)
+- [x] T017 Implement `CommandRegistry.java` in `src/main/java/com/gitter/command/CommandRegistry.java` (register all command names for help and tests)
+- [x] T018 Implement `GitterApplication.java` in `src/main/java/com/gitter/cli/GitterApplication.java` (Picocli `@Command`, register eight subcommands — may delegate to stubs until story phases)
+- [x] T019 Implement `CliTestSupport.java` in `src/test/java/com/gitter/support/CliTestSupport.java` (invoke `CommandLine`, capture stdout/stderr, regex helpers aligned with `contracts/cli-commands.md`)
 
 **Checkpoint**: Foundation ready — user stories can proceed in priority order
 
