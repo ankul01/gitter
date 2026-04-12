@@ -14,7 +14,7 @@
 **Decision**:
 
 - **Blob**: raw file bytes; object header line `blob <size>\0` then bytes (Git-style header) before hashing **or** hash raw bytes only — **use Git-style header + body** for canonical commits/trees; **blob** content matches Git convention: `blob <n>\0` + data.
-- **Tree**: sorted UTF-8 path segments; each line: `<mode> <name>\0<20|32 byte binary hash>` — for SHA-256 use **32-byte binary hash** in tree entry to avoid ambiguity; document in data-model.
+- **Tree**: sorted UTF-8 path segments; MVP stores each entry as text: `<mode> <name> <64-hex-tree-or-blob-id>` one per line (LF-separated), hashed as canonical UTF-8 bytes (document exact grammar in `ObjectStore` javadoc).
 - **Commit**: text format `tree <hex>\nparent <hex>\n…\nauthor …\ncommitter …\n\n<message>`.
 
 **Rationale**: Familiar semantics; easy to debug; aligns with “git-like” spec.
