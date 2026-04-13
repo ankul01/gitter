@@ -73,4 +73,21 @@ public final class Refs {
         Files.createDirectories(p.getParent());
         Files.writeString(p, commitId + "\n", StandardCharsets.UTF_8);
     }
+
+    /**
+     * Points the current {@code HEAD} branch (or detached {@code HEAD}) at {@code commitId}.
+     */
+    public void moveHeadBranchTo(String commitId) throws IOException {
+        String head = readHead();
+        if (head.startsWith("ref: ")) {
+            String refPath = head.substring(5).trim();
+            if (!refPath.startsWith("refs/heads/")) {
+                throw new IOException("unsupported HEAD ref: " + refPath);
+            }
+            String branch = refPath.substring("refs/heads/".length());
+            writeBranch(branch, commitId);
+            return;
+        }
+        writeHeadDetached(commitId);
+    }
 }

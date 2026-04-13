@@ -52,7 +52,7 @@ public final class CommitCommand extends AbstractStubCommand {
                 byte[] raw = commit.canonicalBytes();
                 String commitId = commit.objectId();
                 repo.objectStore().write(raw);
-                updateBranchTipFromHead(refs, commitId);
+                refs.moveHeadBranchTo(commitId);
                 idx.replace(IndexRecord.empty());
                 idx.save();
                 ctx.out().println("Committed " + commitId);
@@ -72,19 +72,5 @@ public final class CommitCommand extends AbstractStubCommand {
             ctx.err().println("commit: " + e.getMessage());
             return 1;
         }
-    }
-
-    private static void updateBranchTipFromHead(Refs refs, String commitId) throws IOException {
-        String head = refs.readHead();
-        if (head.startsWith("ref: ")) {
-            String refPath = head.substring(5).trim();
-            if (!refPath.startsWith("refs/heads/")) {
-                throw new IOException("unsupported HEAD ref: " + refPath);
-            }
-            String branch = refPath.substring("refs/heads/".length());
-            refs.writeBranch(branch, commitId);
-            return;
-        }
-        refs.writeHeadDetached(commitId);
     }
 }

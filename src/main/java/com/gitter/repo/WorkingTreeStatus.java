@@ -1,9 +1,7 @@
 package com.gitter.repo;
 
 import com.gitter.object.Blob;
-import com.gitter.object.Commit;
 import com.gitter.object.ObjectStore;
-import com.gitter.object.Tree;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -40,9 +38,7 @@ public final class WorkingTreeStatus {
 
         Map<String, String> headBlobs = new HashMap<>();
         if (!headCommit.isEmpty()) {
-            byte[] commitBytes = store.read(headCommit);
-            Commit commit = Commit.decode(commitBytes);
-            headBlobs.putAll(flattenTree(store, commit.treeId(), ""));
+            headBlobs.putAll(CommitTrees.flattenBlobsAtCommit(store, headCommit));
         }
 
         Set<String> indexPaths = new HashSet<>();
@@ -89,20 +85,5 @@ public final class WorkingTreeStatus {
         Collections.sort(unstaged);
         boolean clean = staged.isEmpty() && unstaged.isEmpty();
         return new Result(staged, unstaged, clean);
-    }
-
-    private static Map<String, String> flattenTree(ObjectStore store, String treeId, String prefix) {
-        Map<String, String> out = new HashMap<>();
-        byte[] tbytes = store.read(treeId);
-        Tree t = Tree.decode(tbytes);
-        for (Tree.TreeEntry e : t.entries()) {
-            String path = prefix.isEmpty() ? e.name() : prefix + "/" + e.name();
-            if ("40000".equals(e.mode())) {
-                out.putAll(flattenTree(store, e.objectId(), path));
-            } else {
-                out.put(path, e.objectId());
-            }
-        }
-        return out;
     }
 }
