@@ -7,6 +7,7 @@ import picocli.CommandLine;
 
 import java.io.OutputStream;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Optional;
 import java.util.concurrent.Callable;
@@ -21,7 +22,16 @@ public abstract class AbstractStubCommand implements Callable<Integer>, GitterCo
 
     @Override
     public Integer call() {
-        return execute(newCommandContext());
+        if (spec == null) {
+            return execute(CommandContext.defaultContext());
+        }
+        try {
+            return execute(newCommandContext());
+        } finally {
+            CommandLine cl = spec.commandLine();
+            cl.getOut().flush();
+            cl.getErr().flush();
+        }
     }
 
     /**
@@ -37,13 +47,37 @@ public abstract class AbstractStubCommand implements Callable<Integer>, GitterCo
             public void write(int b) {
                 cl.getOut().write(b);
             }
-        }, true);
+
+            @Override
+            public void write(byte[] b, int off, int len) {
+                if (len > 0) {
+                    cl.getOut().write(new String(b, off, len, StandardCharsets.UTF_8));
+                }
+            }
+
+            @Override
+            public void flush() {
+                cl.getOut().flush();
+            }
+        }, true, StandardCharsets.UTF_8);
         PrintStream err = new PrintStream(new OutputStream() {
             @Override
             public void write(int b) {
                 cl.getErr().write(b);
             }
-        }, true);
+
+            @Override
+            public void write(byte[] b, int off, int len) {
+                if (len > 0) {
+                    cl.getErr().write(new String(b, off, len, StandardCharsets.UTF_8));
+                }
+            }
+
+            @Override
+            public void flush() {
+                cl.getErr().flush();
+            }
+        }, true, StandardCharsets.UTF_8);
         Path cwd = resolveWorkingDirectory(spec);
         return new CommandContext(cwd, out, err, Optional.empty());
     }
