@@ -10,6 +10,8 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 
 **Tests**: Integration and unit tests included where the project constitution requires JUnit 5 and regex-friendly CLI verification (`contracts/cli-commands.md`).
 
+**Local guides**: Each phase or user story that changes CLI behavior MUST ship with updated manual documentation under **`docs/guides/`** (new file or updates to **`local-testing-by-phase.md`**), registered in **`docs/guides/README.md`**. See **`docs/guides/TEMPLATE-feature-guide.md`**.
+
 **Organization**: Phases follow user story priority P1→P5 from `spec.md`.
 
 ## Format: `[ID] [P?] [Story] Description`
