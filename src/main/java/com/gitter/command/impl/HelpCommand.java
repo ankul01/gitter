@@ -3,6 +3,8 @@ package com.gitter.command.impl;
 import com.gitter.command.CommandContext;
 import picocli.CommandLine;
 
+import java.io.PrintWriter;
+
 /**
  * Delegates to Picocli usage for root and per-command help (US2 / contracts/cli-commands.md).
  */
@@ -31,8 +33,11 @@ public final class HelpCommand extends AbstractStubCommand {
             ctx.err().println("help: could not resolve parent command line");
             return 1;
         }
+        // Use Picocli's PrintWriter so usage text is not trapped in nested buffers (see AbstractStubCommand).
+        PrintWriter picocliOut = helpLine.getOut();
         if (command == null || command.isBlank()) {
-            root.usage(ctx.out());
+            root.usage(picocliOut);
+            picocliOut.flush();
             return 0;
         }
         String cmd = command.trim();
@@ -41,7 +46,8 @@ public final class HelpCommand extends AbstractStubCommand {
             ctx.err().println("Unknown command: " + cmd);
             return 1;
         }
-        sub.usage(ctx.out());
+        sub.usage(picocliOut);
+        picocliOut.flush();
         return 0;
     }
 
