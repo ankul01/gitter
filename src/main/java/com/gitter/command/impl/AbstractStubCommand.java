@@ -1,5 +1,6 @@
 package com.gitter.command.impl;
 
+import com.gitter.cli.GitterApplication;
 import com.gitter.command.CommandContext;
 import com.gitter.command.GitterCommand;
 import picocli.CommandLine;
@@ -36,7 +37,23 @@ public abstract class AbstractStubCommand implements Callable<Integer>, GitterCo
                 cl.getErr().write(b);
             }
         }, true);
-        CommandContext ctx = new CommandContext(Path.of("").toAbsolutePath(), out, err, Optional.empty());
+        Path cwd = resolveWorkingDirectory(spec);
+        CommandContext ctx = new CommandContext(cwd, out, err, Optional.empty());
         return execute(ctx);
+    }
+
+    private static Path resolveWorkingDirectory(CommandLine.Model.CommandSpec s) {
+        CommandLine.Model.CommandSpec cur = s;
+        while (cur != null) {
+            Object uo = cur.userObject();
+            if (uo instanceof GitterApplication ga) {
+                if (ga.workingDirectory != null) {
+                    return ga.workingDirectory.toAbsolutePath().normalize();
+                }
+                break;
+            }
+            cur = cur.parent();
+        }
+        return Path.of("").toAbsolutePath().normalize();
     }
 }

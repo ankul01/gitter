@@ -68,13 +68,13 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 
 ### Implementation for User Story 1
 
-- [ ] T020 [US1] Implement `InitCommand.java` in `src/main/java/com/gitter/command/impl/InitCommand.java` (create `.gitter`, `HEAD` → `ref: refs/heads/main`, empty `refs/heads/main` or unborn state per design, default branch `main` per `research.md`)
-- [ ] T021 [US1] Implement `TreeBuilder.java` in `src/main/java/com/gitter/object/TreeBuilder.java` (build tree object ids from staged index entries and working tree paths)
-- [ ] T022 [US1] Implement `AddCommand.java` in `src/main/java/com/gitter/command/impl/AddCommand.java` (blob write + index update; paths under repo root; acquire lock)
-- [ ] T023 [US1] Implement `WorkingTreeStatus.java` in `src/main/java/com/gitter/repo/WorkingTreeStatus.java` (compare HEAD tree vs index vs working files for display)
-- [ ] T024 [US1] Implement `StatusCommand.java` in `src/main/java/com/gitter/command/impl/StatusCommand.java` (human-readable staged/unstaged sections; acquire read-consistent snapshot)
-- [ ] T025 [US1] Implement `CommitCommand.java` in `src/main/java/com/gitter/command/impl/CommitCommand.java` (build tree, write commit object, move branch ref, clear index per MVP rules in `data-model.md`; author from `research.md`; reject empty message / nothing staged; acquire lock)
-- [ ] T026 [US1] Implement integration test `InitAddStatusCommitIT.java` in `src/test/java/com/gitter/integration/InitAddStatusCommitIT.java` (assert key stdout/stderr patterns via regex per `contracts/cli-commands.md`)
+- [x] T020 [US1] Implement `InitCommand.java` in `src/main/java/com/gitter/command/impl/InitCommand.java` (create `.gitter`, `HEAD` → `ref: refs/heads/main`, empty `refs/heads/main` or unborn state per design, default branch `main` per `research.md`)
+- [x] T021 [US1] Implement `TreeBuilder.java` in `src/main/java/com/gitter/object/TreeBuilder.java` (build tree object ids from staged index entries and working tree paths)
+- [x] T022 [US1] Implement `AddCommand.java` in `src/main/java/com/gitter/command/impl/AddCommand.java` (blob write + index update; paths under repo root; acquire lock)
+- [x] T023 [US1] Implement `WorkingTreeStatus.java` in `src/main/java/com/gitter/repo/WorkingTreeStatus.java` (compare HEAD tree vs index vs working files for display)
+- [x] T024 [US1] Implement `StatusCommand.java` in `src/main/java/com/gitter/command/impl/StatusCommand.java` (human-readable staged/unstaged sections; acquire read-consistent snapshot)
+- [x] T025 [US1] Implement `CommitCommand.java` in `src/main/java/com/gitter/command/impl/CommitCommand.java` (build tree, write commit object, move branch ref, clear index per MVP rules in `data-model.md`; author from `research.md`; reject empty message / nothing staged; acquire lock)
+- [x] T026 [US1] Implement integration test `InitAddStatusCommitIT.java` in `src/test/java/com/gitter/integration/InitAddStatusCommitIT.java` (assert key stdout/stderr patterns via regex per `contracts/cli-commands.md`)
 
 **Checkpoint**: MVP — local versioning core works
 

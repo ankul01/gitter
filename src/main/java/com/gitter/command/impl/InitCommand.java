@@ -1,7 +1,10 @@
 package com.gitter.command.impl;
 
 import com.gitter.command.CommandContext;
+import com.gitter.repo.Repository;
 import picocli.CommandLine.Command;
+
+import java.io.IOException;
 
 @Command(name = "init", description = "Create an empty gitter repository")
 public final class InitCommand extends AbstractStubCommand {
@@ -13,7 +16,13 @@ public final class InitCommand extends AbstractStubCommand {
 
     @Override
     public int execute(CommandContext ctx) {
-        ctx.err().println("init: not implemented");
-        return 1;
+        try {
+            Repository.init(ctx.cwd());
+            ctx.out().println("Initialized empty gitter repository in " + ctx.cwd().resolve(".gitter"));
+            return 0;
+        } catch (IOException e) {
+            ctx.err().println("init: " + e.getMessage());
+            return 1;
+        }
     }
 }
