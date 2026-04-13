@@ -20,9 +20,16 @@ public abstract class AbstractStubCommand implements Callable<Integer>, GitterCo
     CommandLine.Model.CommandSpec spec;
 
     @Override
-    public final Integer call() {
+    public Integer call() {
+        return execute(newCommandContext());
+    }
+
+    /**
+     * Picocli streams and cwd for this command (subclasses may use for non-execute flows).
+     */
+    protected final CommandContext newCommandContext() {
         if (spec == null) {
-            return execute(CommandContext.defaultContext());
+            return CommandContext.defaultContext();
         }
         CommandLine cl = spec.commandLine();
         PrintStream out = new PrintStream(new OutputStream() {
@@ -38,21 +45,13 @@ public abstract class AbstractStubCommand implements Callable<Integer>, GitterCo
             }
         }, true);
         Path cwd = resolveWorkingDirectory(spec);
-        CommandContext ctx = new CommandContext(cwd, out, err, Optional.empty());
-        return execute(ctx);
+        return new CommandContext(cwd, out, err, Optional.empty());
     }
 
     private static Path resolveWorkingDirectory(CommandLine.Model.CommandSpec s) {
-        CommandLine.Model.CommandSpec cur = s;
-        while (cur != null) {
-            Object uo = cur.userObject();
-            if (uo instanceof GitterApplication ga) {
-                if (ga.workingDirectory != null) {
-                    return ga.workingDirectory.toAbsolutePath().normalize();
-                }
-                break;
-            }
-            cur = cur.parent();
+        Object uo = s.root().userObject();
+        if (uo instanceof GitterApplication ga && ga.workingDirectory != null) {
+            return ga.workingDirectory.toAbsolutePath().normalize();
         }
         return Path.of("").toAbsolutePath().normalize();
     }

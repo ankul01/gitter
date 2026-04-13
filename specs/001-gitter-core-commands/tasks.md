@@ -88,8 +88,8 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 
 ### Implementation for User Story 2
 
-- [ ] T027 [US2] Implement `HelpCommand.java` in `src/main/java/com/gitter/command/impl/HelpCommand.java` (or Picocli mixin) so `help` and `help <command>` satisfy `contracts/cli-commands.md`
-- [ ] T028 [US2] Implement integration test `HelpCommandIT.java` in `src/test/java/com/gitter/integration/HelpCommandIT.java` (regex: all eight commands in root help output)
+- [x] T027 [US2] Implement `HelpCommand.java` in `src/main/java/com/gitter/command/impl/HelpCommand.java` (or Picocli mixin) so `help` and `help <command>` satisfy `contracts/cli-commands.md`
+- [x] T028 [US2] Implement integration test `HelpCommandIT.java` in `src/test/java/com/gitter/integration/HelpCommandIT.java` (regex: all eight commands in root help output)
 
 **Checkpoint**: Discoverability complete
 
@@ -103,9 +103,9 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 
 ### Implementation for User Story 3
 
-- [ ] T029 [US3] Implement `CommitLog.java` in `src/main/java/com/gitter/repo/CommitLog.java` (walk parents from branch tip, parse commit objects)
-- [ ] T030 [US3] Implement `LogCommand.java` in `src/main/java/com/gitter/command/impl/LogCommand.java`
-- [ ] T031 [US3] Implement integration test `LogCommandIT.java` in `src/test/java/com/gitter/integration/LogCommandIT.java` (multi-commit and empty-history cases)
+- [x] T029 [US3] Implement `CommitLog.java` in `src/main/java/com/gitter/repo/CommitLog.java` (walk parents from branch tip, parse commit objects)
+- [x] T030 [US3] Implement `LogCommand.java` in `src/main/java/com/gitter/command/impl/LogCommand.java`
+- [x] T031 [US3] Implement integration test `LogCommandIT.java` in `src/test/java/com/gitter/integration/LogCommandIT.java` (multi-commit and empty-history cases)
 
 **Checkpoint**: History visible
 
