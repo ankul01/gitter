@@ -67,6 +67,7 @@ public final class Repository {
 
     /**
      * Creates a new repository at {@code root} (must not already contain {@code .gitter}).
+     * Uses an exclusive lock while writing metadata (FR-011).
      */
     public static Repository init(Path root) throws IOException {
         Path abs = root.toAbsolutePath().normalize();
@@ -74,13 +75,34 @@ public final class Repository {
         if (Files.exists(gd)) {
             throw new IOException("already a gitter repository: " + gd);
         }
-        Files.createDirectories(gd.resolve("objects"));
-        Files.createDirectories(gd.resolve("refs/heads"));
-        Files.writeString(gd.resolve("HEAD"), "ref: refs/heads/main\n");
-        Files.writeString(gd.resolve("refs/heads/main"), "");
-        Index empty = Index.loadOrEmpty(gd);
-        empty.save();
+        Files.createDirectories(gd);
+        try (RepositoryLock ignored = RepositoryLock.acquire(gd)) {
+            Files.createDirectories(gd.resolve("objects"));
+            Files.createDirectories(gd.resolve("refs/heads"));
+            Files.writeString(gd.resolve("HEAD"), "ref: refs/heads/main\n");
+            Files.writeString(gd.resolve("refs/heads/main"), "");
+            Index empty = Index.loadOrEmpty(gd);
+            empty.save();
+        }
         return new Repository(abs, gd);
+    }
+
+    /**
+     * Returns a POSIX-style repo-relative path for {@code absoluteOrRelative} resolved from {@code cwd}.
+     *
+     * @throws IllegalArgumentException if the path escapes the repository root
+     */
+    public String toRepoRelativePath(Path cwd, String pathArg) {
+        Path normRoot = root.toAbsolutePath().normalize();
+        Path target = cwd.resolve(pathArg).toAbsolutePath().normalize();
+        if (!target.startsWith(normRoot)) {
+            throw new IllegalArgumentException("path outside repository: " + pathArg);
+        }
+        Path rel = normRoot.relativize(target);
+        if (rel.getNameCount() == 0) {
+            throw new IllegalArgumentException("invalid path: " + pathArg);
+        }
+        return rel.toString().replace(java.io.File.separatorChar, '/');
     }
 
     /**

@@ -11,6 +11,8 @@ import com.gitter.command.impl.StatusCommand;
 import com.gitter.error.GitterException;
 import picocli.CommandLine;
 
+import java.nio.file.Path;
+
 /**
  * Picocli entry: {@code gitter <subcommand> ...}.
  */
@@ -30,6 +32,15 @@ import picocli.CommandLine;
                 CheckoutCommand.class
         })
 public class GitterApplication implements Runnable {
+
+    /**
+     * Inherited by subcommands for repository-relative operations and tests.
+     */
+    @CommandLine.Option(
+            names = {"-C", "--directory"},
+            scope = CommandLine.ScopeType.INHERIT,
+            description = "Run as if gitter was started in this directory")
+    public Path workingDirectory;
 
     @Override
     public void run() {
