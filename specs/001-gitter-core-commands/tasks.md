@@ -119,8 +119,8 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 
 ### Implementation for User Story 4
 
-- [ ] T032 [US4] Implement `ResetCommand.java` in `src/main/java/com/gitter/command/impl/ResetCommand.java` (mixed default; validate ref; lock; no partial writes on failure)
-- [ ] T033 [US4] Implement integration test `ResetCommandIT.java` in `src/test/java/com/gitter/integration/ResetCommandIT.java`
+- [x] T032 [US4] Implement `ResetCommand.java` in `src/main/java/com/gitter/command/impl/ResetCommand.java` (mixed default; validate ref; lock; no partial writes on failure)
+- [x] T033 [US4] Implement integration test `ResetCommandIT.java` in `src/test/java/com/gitter/integration/ResetCommandIT.java`
 
 **Checkpoint**: Reset semantics available
 
