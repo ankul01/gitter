@@ -55,6 +55,7 @@ Dependency additions outside this table for core behavior MUST be justified in p
 - **Plans**: Every implementation plan MUST include a Constitution Check that verifies adherence to principles I–VI before design is accepted.
 - **Specifications**: Features that expose CLI output MUST define expected formats and link to or embed regex-oriented acceptance checks.
 - **Tests**: Business logic MUST have JUnit 5 tests; output contracts MUST use stream capture + regex (Principle V). Prefer fast unit tests; use temporary directories via `java.nio.file` for filesystem scenarios.
+- **Local guides**: Every implementation that changes user-visible CLI behavior (or its tests/workflows) MUST add or update markdown under **`docs/guides/`**, register the guide in **`docs/guides/README.md`**, and document build steps, manual verification, and relevant **`mvn test`** targets (see **`docs/guides/TEMPLATE-feature-guide.md`**).
 - **Reviews**: Pull requests MUST confirm no new `java.io.File` usage, no raw types in new code, and Picocli-based entry points for user-facing commands.
 
 ## Governance

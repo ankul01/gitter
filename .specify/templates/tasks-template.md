@@ -12,6 +12,8 @@ description: "Task list template for feature implementation"
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
+**Local guides (required)**: When closing a user story phase or shipping a material CLI change, add or update documentation under **`docs/guides/`**, link it from **`docs/guides/README.md`**, and extend **`docs/guides/local-testing-by-phase.md`** when appropriate. Each guide MUST cover build (`mvn package`), manual CLI steps (expected stdout/stderr/exit), and **`mvn test`** / `-Dtest=…` references. Use **`docs/guides/TEMPLATE-feature-guide.md`** as a skeleton for new topic files.
+
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependencies)
