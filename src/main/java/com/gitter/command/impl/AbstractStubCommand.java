@@ -7,6 +7,7 @@ import picocli.CommandLine;
 
 import java.io.OutputStream;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Optional;
 import java.util.concurrent.Callable;
@@ -20,9 +21,25 @@ public abstract class AbstractStubCommand implements Callable<Integer>, GitterCo
     CommandLine.Model.CommandSpec spec;
 
     @Override
-    public final Integer call() {
+    public Integer call() {
         if (spec == null) {
             return execute(CommandContext.defaultContext());
+        }
+        try {
+            return execute(newCommandContext());
+        } finally {
+            CommandLine cl = spec.commandLine();
+            cl.getOut().flush();
+            cl.getErr().flush();
+        }
+    }
+
+    /**
+     * Picocli streams and cwd for this command (subclasses may use for non-execute flows).
+     */
+    protected final CommandContext newCommandContext() {
+        if (spec == null) {
+            return CommandContext.defaultContext();
         }
         CommandLine cl = spec.commandLine();
         PrintStream out = new PrintStream(new OutputStream() {
@@ -30,29 +47,45 @@ public abstract class AbstractStubCommand implements Callable<Integer>, GitterCo
             public void write(int b) {
                 cl.getOut().write(b);
             }
-        }, true);
+
+            @Override
+            public void write(byte[] b, int off, int len) {
+                if (len > 0) {
+                    cl.getOut().write(new String(b, off, len, StandardCharsets.UTF_8));
+                }
+            }
+
+            @Override
+            public void flush() {
+                cl.getOut().flush();
+            }
+        }, true, StandardCharsets.UTF_8);
         PrintStream err = new PrintStream(new OutputStream() {
             @Override
             public void write(int b) {
                 cl.getErr().write(b);
             }
-        }, true);
+
+            @Override
+            public void write(byte[] b, int off, int len) {
+                if (len > 0) {
+                    cl.getErr().write(new String(b, off, len, StandardCharsets.UTF_8));
+                }
+            }
+
+            @Override
+            public void flush() {
+                cl.getErr().flush();
+            }
+        }, true, StandardCharsets.UTF_8);
         Path cwd = resolveWorkingDirectory(spec);
-        CommandContext ctx = new CommandContext(cwd, out, err, Optional.empty());
-        return execute(ctx);
+        return new CommandContext(cwd, out, err, Optional.empty());
     }
 
     private static Path resolveWorkingDirectory(CommandLine.Model.CommandSpec s) {
-        CommandLine.Model.CommandSpec cur = s;
-        while (cur != null) {
-            Object uo = cur.userObject();
-            if (uo instanceof GitterApplication ga) {
-                if (ga.workingDirectory != null) {
-                    return ga.workingDirectory.toAbsolutePath().normalize();
-                }
-                break;
-            }
-            cur = cur.parent();
+        Object uo = s.root().userObject();
+        if (uo instanceof GitterApplication ga && ga.workingDirectory != null) {
+            return ga.workingDirectory.toAbsolutePath().normalize();
         }
         return Path.of("").toAbsolutePath().normalize();
     }

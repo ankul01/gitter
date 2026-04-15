@@ -10,6 +10,8 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 
 **Tests**: Integration and unit tests included where the project constitution requires JUnit 5 and regex-friendly CLI verification (`contracts/cli-commands.md`).
 
+**Local guides**: Each phase or user story that changes CLI behavior MUST ship with updated manual documentation under **`docs/guides/`** (new file or updates to **`local-testing-by-phase.md`**), registered in **`docs/guides/README.md`**. See **`docs/guides/TEMPLATE-feature-guide.md`**.
+
 **Organization**: Phases follow user story priority P1→P5 from `spec.md`.
 
 ## Implementation progress (user stories)
@@ -104,8 +106,8 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 
 ### Implementation for User Story 2
 
-- [ ] T027 [US2] Implement `HelpCommand.java` in `src/main/java/com/gitter/command/impl/HelpCommand.java` (or Picocli mixin) so `help` and `help <command>` satisfy `contracts/cli-commands.md`
-- [ ] T028 [US2] Implement integration test `HelpCommandIT.java` in `src/test/java/com/gitter/integration/HelpCommandIT.java` (regex: all eight commands in root help output)
+- [x] T027 [US2] Implement `HelpCommand.java` in `src/main/java/com/gitter/command/impl/HelpCommand.java` (or Picocli mixin) so `help` and `help <command>` satisfy `contracts/cli-commands.md`
+- [x] T028 [US2] Implement integration test `HelpCommandIT.java` in `src/test/java/com/gitter/integration/HelpCommandIT.java` (regex: all eight commands in root help output)
 
 **Checkpoint**: Discoverability complete
 
@@ -119,9 +121,9 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 
 ### Implementation for User Story 3
 
-- [ ] T029 [US3] Implement `CommitLog.java` in `src/main/java/com/gitter/repo/CommitLog.java` (walk parents from branch tip, parse commit objects)
-- [ ] T030 [US3] Implement `LogCommand.java` in `src/main/java/com/gitter/command/impl/LogCommand.java`
-- [ ] T031 [US3] Implement integration test `LogCommandIT.java` in `src/test/java/com/gitter/integration/LogCommandIT.java` (multi-commit and empty-history cases)
+- [x] T029 [US3] Implement `CommitLog.java` in `src/main/java/com/gitter/repo/CommitLog.java` (walk parents from branch tip, parse commit objects)
+- [x] T030 [US3] Implement `LogCommand.java` in `src/main/java/com/gitter/command/impl/LogCommand.java`
+- [x] T031 [US3] Implement integration test `LogCommandIT.java` in `src/test/java/com/gitter/integration/LogCommandIT.java` (multi-commit and empty-history cases)
 
 **Checkpoint**: History visible
 
@@ -135,8 +137,8 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 
 ### Implementation for User Story 4
 
-- [ ] T032 [US4] Implement `ResetCommand.java` in `src/main/java/com/gitter/command/impl/ResetCommand.java` (mixed default; validate ref; lock; no partial writes on failure)
-- [ ] T033 [US4] Implement integration test `ResetCommandIT.java` in `src/test/java/com/gitter/integration/ResetCommandIT.java`
+- [x] T032 [US4] Implement `ResetCommand.java` in `src/main/java/com/gitter/command/impl/ResetCommand.java` (mixed default; validate ref; lock; no partial writes on failure)
+- [x] T033 [US4] Implement integration test `ResetCommandIT.java` in `src/test/java/com/gitter/integration/ResetCommandIT.java`
 
 **Checkpoint**: Reset semantics available
 

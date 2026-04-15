@@ -53,6 +53,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
                 <configuration>
+                    <!-- Default Surefire patterns omit *IT.java; include integration-style tests. -->
                     <includes>
                         <include>**/Test*.java</include>
                         <include>**/*Test.java</include>
