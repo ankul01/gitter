@@ -14,6 +14,22 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 
 **Organization**: Phases follow user story priority P1→P5 from `spec.md`.
 
+## Implementation progress (user stories)
+
+**Authoritative detail** is in each phase below (`- [x]` = done, `- [ ]` = not done).  
+**Keep this table in sync** when you mark tasks, so you can see story-level status without scrolling.
+
+| Story | Phase | Tasks | Status (this file) |
+|-------|-------|-------|--------------------|
+| — | 1 Setup | T001–T003 | Done |
+| — | 2 Foundational | T004–T019 | Done |
+| **US1** (P1) MVP | 3 | T020–T026 | **Done** |
+| **US2** (P2) Help | 4 | T027–T028 | Not done |
+| **US3** (P3) Log | 5 | T029–T031 | Not done |
+| **US4** (P4) Reset | 6 | T032–T033 | Not done |
+| **US5** (P5) Checkout | 7 | T034–T035 | Not done |
+| — | 8 Polish | T036–T040 | Done |
+
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no ordering dependency within the same phase)
@@ -147,11 +163,11 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 
 **Purpose**: Unit coverage, lock FR-011 verification, docs, contract alignment
 
-- [ ] T036 [P] Implement `ObjectStoreTest.java` in `src/test/java/com/gitter/object/ObjectStoreTest.java` (round-trip blob/tree/commit ids)
-- [ ] T037 [P] Implement `RepositoryLockIT.java` in `src/test/java/com/gitter/integration/RepositoryLockIT.java` (second process/thread cannot acquire lock while holder active; clear stderr message)
-- [ ] T038 [P] Add Javadoc to public types in `com.gitter.cli`, `com.gitter.command`, `com.gitter.repo`, `com.gitter.object`, `com.gitter.error` packages
-- [ ] T039 Execute manual steps in `specs/001-gitter-core-commands/quickstart.md` and update that file with any command-name or JAR path corrections discovered
-- [ ] T040 [P] Cross-check CLI output strings against regex tables in `specs/001-gitter-core-commands/contracts/cli-commands.md` and freeze golden substrings in tests
+- [x] T036 [P] Implement `ObjectStoreTest.java` in `src/test/java/com/gitter/object/ObjectStoreTest.java` (round-trip blob/tree/commit ids)
+- [x] T037 [P] Implement `RepositoryLockIT.java` in `src/test/java/com/gitter/integration/RepositoryLockIT.java` (second process/thread cannot acquire lock while holder active; clear stderr message)
+- [x] T038 [P] Add Javadoc to public types in `com.gitter.cli`, `com.gitter.command`, `com.gitter.repo`, `com.gitter.object`, `com.gitter.error` packages
+- [x] T039 Execute manual steps in `specs/001-gitter-core-commands/quickstart.md` and update that file with any command-name or JAR path corrections discovered
+- [x] T040 [P] Cross-check CLI output strings against regex tables in `specs/001-gitter-core-commands/contracts/cli-commands.md` and freeze golden substrings in tests
 
 ---
 

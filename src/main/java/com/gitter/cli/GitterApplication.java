@@ -14,7 +14,9 @@ import picocli.CommandLine;
 import java.nio.file.Path;
 
 /**
- * Picocli entry: {@code gitter <subcommand> ...}.
+ * Picocli entry: {@code gitter <subcommand> ...}. Registers all subcommands and global {@code -C};
+ * when no subcommand is given, prints usage. {@link #main(String[])} installs an execution handler
+ * that prints {@link GitterException} messages to stderr and returns exit code {@code 1}.
  */
 @CommandLine.Command(
         name = "gitter",

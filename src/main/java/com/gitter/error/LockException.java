@@ -8,4 +8,8 @@ public final class LockException extends GitterException {
     public LockException(String message) {
         super(message);
     }
+
+    public LockException(String message, Throwable cause) {
+        super(message, cause);
+    }
 }
