@@ -75,4 +75,28 @@ class ResetCommandIT {
         String after = Files.readString(repo.resolve(".gitter/refs/heads/main"), StandardCharsets.UTF_8).trim();
         assertEquals(before, after);
     }
+
+    @Test
+    void resetHeadTildeOneMovesToParent(@TempDir Path repo) throws Exception {
+        assertEquals(0, CliTestSupport.runCapturing("-C", repo.toString(), "init").exitCode());
+        Files.writeString(repo.resolve("f.txt"), "v1\n");
+        assertEquals(0, CliTestSupport.runCapturing("-C", repo.toString(), "add", "f.txt").exitCode());
+        assertEquals(0, CliTestSupport.runCapturing("-C", repo.toString(), "commit", "-m", "first").exitCode());
+
+        Files.writeString(repo.resolve("f.txt"), "v2\n");
+        assertEquals(0, CliTestSupport.runCapturing("-C", repo.toString(), "add", "f.txt").exitCode());
+        assertEquals(0, CliTestSupport.runCapturing("-C", repo.toString(), "commit", "-m", "second").exitCode());
+
+        Repository r = Repository.openAt(repo);
+        ObjectStore store = r.objectStore();
+        String headId = Files.readString(repo.resolve(".gitter/refs/heads/main"), StandardCharsets.UTF_8).trim();
+        Commit head = Commit.decode(store.read(headId));
+        String firstId = head.parentIds().get(0);
+
+        CliTestSupport.Result reset = CliTestSupport.runCapturing("-C", repo.toString(), "reset", "HEAD~1");
+        assertEquals(0, reset.exitCode(), reset.stderr());
+
+        String afterRef = Files.readString(repo.resolve(".gitter/refs/heads/main"), StandardCharsets.UTF_8).trim();
+        assertEquals(firstId, afterRef);
+    }
 }

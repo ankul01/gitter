@@ -72,6 +72,7 @@ test -d "$DEMO/.gitter"
 
 echo "hello" > "$DEMO/readme.txt"
 java -jar "$JAR" -C "$DEMO" add readme.txt
+# Or stage the whole tree: java -jar "$JAR" -C "$DEMO" add .
 java -jar "$JAR" -C "$DEMO" status
 
 java -jar "$JAR" -C "$DEMO" commit -m "first"
@@ -151,14 +152,28 @@ mvn test -Dtest=ResetCommandIT
 
 ## Phase 7 — US5: checkout (T034–T035)
 
-**Status:** Check `specs/001-gitter-core-commands/tasks.md`. If still open, `checkout` may be a stub.
+**Goal:** Create/switch branches (`-b`, existing ref), refuse branch switch when staged/unstaged changes would be overwritten, restore a tracked file from `HEAD`.
 
 ```bash
-java -jar "$JAR" checkout
-echo "exit=$?"
+DEMO=/tmp/gitter-p7
+rm -rf "$DEMO" && mkdir -p "$DEMO"
+
+java -jar "$JAR" -C "$DEMO" init
+java -jar "$JAR" -C "$DEMO" checkout -b feature
+java -jar "$JAR" -C "$DEMO" checkout missing_branch   # stderr: does not exist
 ```
 
-Expect **non-zero** and a “not implemented” style message until US5 is implemented.
+**Add** accepts directories and `.` (recursive file staging) and glob patterns such as `*.md` (per directory segment).
+
+**Status** includes an **Untracked files:** section when there are paths not in the index or `HEAD` tree.
+
+**Reset** accepts **`HEAD`** and **`HEAD~n`** (first-parent ancestry) in addition to full object ids and branch names.
+
+**Automated**
+
+```bash
+mvn test -Dtest=CheckoutCommandIT
+```
 
 ---
 
@@ -167,6 +182,8 @@ Expect **non-zero** and a “not implemented” style message until US5 is imple
 ```bash
 mvn test
 ```
+
+Covers polish items: object read integrity (`ObjectStoreTest`), `CommitLog` cycle guard, CLI execution errors without stack traces for common failures (`GitterApplication`), and `RepositoryAlreadyExistsException` on duplicate `init`.
 
 ---
 
@@ -179,4 +196,4 @@ mvn test
 | 4 | Help | `mvn test -Dtest=HelpCommandIT` |
 | 5 | Log | `mvn test -Dtest=LogCommandIT` |
 | 6 | Reset | `mvn test -Dtest=ResetCommandIT` |
-| 7 | Checkout | *(when `CheckoutCommandIT` exists)* |
+| 7 | Checkout | `mvn test -Dtest=CheckoutCommandIT` |

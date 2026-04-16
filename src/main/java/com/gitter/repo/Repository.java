@@ -1,5 +1,6 @@
 package com.gitter.repo;
 
+import com.gitter.error.RepositoryAlreadyExistsException;
 import com.gitter.error.RepositoryNotFoundException;
 import com.gitter.object.ObjectStore;
 
@@ -73,7 +74,7 @@ public final class Repository {
         Path abs = root.toAbsolutePath().normalize();
         Path gd = abs.resolve(".gitter");
         if (Files.exists(gd)) {
-            throw new IOException("already a gitter repository: " + gd);
+            throw new RepositoryAlreadyExistsException("already a gitter repository: " + gd);
         }
         Files.createDirectories(gd);
         try (RepositoryLock ignored = RepositoryLock.acquire(gd)) {

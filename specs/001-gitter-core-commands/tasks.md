@@ -27,7 +27,7 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 | **US2** (P2) Help | 4 | T027–T028 | Not done |
 | **US3** (P3) Log | 5 | T029–T031 | Not done |
 | **US4** (P4) Reset | 6 | T032–T033 | Not done |
-| **US5** (P5) Checkout | 7 | T034–T035 | Not done |
+| **US5** (P5) Checkout | 7 | T034–T035 | Done |
 | — | 8 Polish | T036–T040 | Done |
 
 ## Format: `[ID] [P?] [Story] Description`
@@ -152,8 +152,8 @@ description: "Task list for gitter core CLI (001-gitter-core-commands)"
 
 ### Implementation for User Story 5
 
-- [ ] T034 [US5] Implement `CheckoutCommand.java` in `src/main/java/com/gitter/command/impl/CheckoutCommand.java` (update `HEAD`, materialize tree to working tree, safety checks)
-- [ ] T035 [US5] Implement integration test `CheckoutCommandIT.java` in `src/test/java/com/gitter/integration/CheckoutCommandIT.java` (branch switch + overwrite protection scenario)
+- [x] T034 [US5] Implement `CheckoutCommand.java` in `src/main/java/com/gitter/command/impl/CheckoutCommand.java` (update `HEAD`, materialize tree to working tree, safety checks)
+- [x] T035 [US5] Implement integration test `CheckoutCommandIT.java` in `src/test/java/com/gitter/integration/CheckoutCommandIT.java` (branch switch + overwrite protection scenario)
 
 **Checkpoint**: Branch switching complete
 

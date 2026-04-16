@@ -35,6 +35,12 @@ public final class StatusCommand extends AbstractStubCommand {
                         ctx.out().println("  " + p);
                     }
                 }
+                if (!r.untracked().isEmpty()) {
+                    ctx.out().println("Untracked files:");
+                    for (String p : r.untracked()) {
+                        ctx.out().println("  " + p);
+                    }
+                }
             }
             return 0;
         } catch (IOException e) {

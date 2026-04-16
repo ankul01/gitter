@@ -75,6 +75,14 @@ public final class Refs {
     }
 
     /**
+     * @return {@code true} if {@code refs/heads/<branchName>} exists (may point at an empty / unborn tip).
+     */
+    public boolean branchRefExists(String branchName) {
+        Path p = gitterDir.resolve("refs/heads").resolve(branchName);
+        return Files.isRegularFile(p);
+    }
+
+    /**
      * Points the current {@code HEAD} branch (or detached {@code HEAD}) at {@code commitId}.
      */
     public void moveHeadBranchTo(String commitId) throws IOException {

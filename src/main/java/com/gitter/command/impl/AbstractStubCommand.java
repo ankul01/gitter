@@ -51,7 +51,8 @@ public abstract class AbstractStubCommand implements Callable<Integer>, GitterCo
             @Override
             public void write(byte[] b, int off, int len) {
                 if (len > 0) {
-                    cl.getOut().write(new String(b, off, len, StandardCharsets.UTF_8));
+                    // ISO-8859-1 preserves byte values when bridging to a character-based PrintWriter
+                    cl.getOut().write(new String(b, off, len, StandardCharsets.ISO_8859_1));
                 }
             }
 
@@ -69,7 +70,7 @@ public abstract class AbstractStubCommand implements Callable<Integer>, GitterCo
             @Override
             public void write(byte[] b, int off, int len) {
                 if (len > 0) {
-                    cl.getErr().write(new String(b, off, len, StandardCharsets.UTF_8));
+                    cl.getErr().write(new String(b, off, len, StandardCharsets.ISO_8859_1));
                 }
             }
 

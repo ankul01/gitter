@@ -50,7 +50,13 @@ public final class ObjectStore {
             if (!Files.isRegularFile(path)) {
                 throw new InvalidObjectException("missing object: " + objectId);
             }
-            return Files.readAllBytes(path);
+            byte[] bytes = Files.readAllBytes(path);
+            String actual = Hashing.objectId(bytes);
+            if (!actual.equals(objectId)) {
+                throw new InvalidObjectException(
+                        "object corrupt: id mismatch for " + objectId + " (stored hash " + actual + ")");
+            }
+            return bytes;
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

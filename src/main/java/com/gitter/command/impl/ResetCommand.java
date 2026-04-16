@@ -27,7 +27,7 @@ import java.util.Map;
 @Command(name = "reset", description = "Reset branch tip and index to a commit (mixed; working tree unchanged)")
 public final class ResetCommand extends AbstractStubCommand {
 
-    @Parameters(arity = "1", paramLabel = "REV", description = "Commit id (64 hex) or branch name")
+    @Parameters(arity = "1", paramLabel = "REV", description = "Commit id (64 hex), branch name, HEAD, or HEAD~n")
     String revision;
 
     @Override

@@ -10,7 +10,10 @@ import com.gitter.command.impl.ResetCommand;
 import com.gitter.command.impl.StatusCommand;
 import com.gitter.error.GitterException;
 import picocli.CommandLine;
+import picocli.CommandLine.ExecutionException;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Path;
 
 /**
@@ -51,24 +54,52 @@ public class GitterApplication implements Runnable {
 
     public static void main(String[] args) {
         CommandLine cmd = new CommandLine(new GitterApplication())
-                .setExecutionExceptionHandler((ex, commandLine, parseResult) -> {
-                    Throwable cause = ex.getCause();
-                    if (cause instanceof GitterException ge) {
-                        commandLine.getErr().println(ge.getMessage());
-                        return 1;
-                    }
-                    if (ex instanceof GitterException ge) {
-                        commandLine.getErr().println(ge.getMessage());
-                        return 1;
-                    }
-                    if (cause != null) {
-                        cause.printStackTrace(commandLine.getErr());
-                    } else {
-                        ex.printStackTrace(commandLine.getErr());
-                    }
-                    return 1;
-                });
+                .setExecutionExceptionHandler(GitterApplication::handleExecutionFailure);
         int exitCode = cmd.execute(args);
         System.exit(exitCode);
+    }
+
+    private static int handleExecutionFailure(Exception ex, CommandLine commandLine, CommandLine.ParseResult parseResult) {
+        GitterException gitter = findGitterException(ex);
+        if (gitter != null) {
+            commandLine.getErr().println(gitter.getMessage());
+            return 1;
+        }
+        if (ex instanceof ExecutionException ee) {
+            Throwable c = ee.getCause();
+            if (c instanceof IllegalArgumentException ia) {
+                commandLine.getErr().println(ia.getMessage());
+                return 1;
+            }
+            if (c instanceof IOException ioe) {
+                commandLine.getErr().println(ioe.getMessage());
+                return 1;
+            }
+            if (c instanceof UncheckedIOException uio) {
+                Throwable i = uio.getCause();
+                commandLine.getErr().println(i != null ? i.getMessage() : uio.getMessage());
+                return 1;
+            }
+            if (c != null && c.getMessage() != null && !c.getMessage().isBlank()) {
+                commandLine.getErr().println(c.getMessage());
+                return 1;
+            }
+        }
+        if (ex.getMessage() != null && !ex.getMessage().isBlank()) {
+            commandLine.getErr().println(ex.getMessage());
+            return 1;
+        }
+        ex.printStackTrace(commandLine.getErr());
+        return 1;
+    }
+
+    private static GitterException findGitterException(Throwable t) {
+        while (t != null) {
+            if (t instanceof GitterException ge) {
+                return ge;
+            }
+            t = t.getCause();
+        }
+        return null;
     }
 }

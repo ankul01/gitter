@@ -5,7 +5,9 @@ import com.gitter.object.ObjectStore;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Walks commit objects from the current {@code HEAD} tip along the first-parent chain.
@@ -30,7 +32,15 @@ public final class CommitLog {
         ObjectStore store = repo.objectStore();
         List<Entry> out = new ArrayList<>();
         String current = id;
+        Set<String> visited = new HashSet<>();
+        final int maxCommits = 1_000_000;
         while (!current.isEmpty()) {
+            if (!visited.add(current)) {
+                throw new IOException("commit history contains a cycle at " + current.substring(0, Math.min(12, current.length())));
+            }
+            if (out.size() >= maxCommits) {
+                throw new IOException("commit history exceeds limit (" + maxCommits + " commits)");
+            }
             Commit commit = Commit.decode(store.read(current));
             out.add(new Entry(current, commit));
             if (commit.parentIds().isEmpty()) {

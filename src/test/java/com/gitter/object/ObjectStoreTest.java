@@ -1,15 +1,18 @@
 package com.gitter.object;
 
+import com.gitter.error.InvalidObjectException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.ZoneOffset;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ObjectStoreTest {
 
@@ -43,5 +46,15 @@ class ObjectStoreTest {
         Commit decodedCommit = Commit.decode(store.read(commitId));
         assertEquals(treeId, decodedCommit.treeId());
         assertEquals("msg", decodedCommit.message());
+    }
+
+    @Test
+    void readRejectsStoredBytesWithWrongHash(@TempDir Path tmp) throws Exception {
+        Path gitterDir = tmp.resolve(".gitter");
+        ObjectStore store = new ObjectStore(gitterDir);
+        Blob blob = new Blob("x".getBytes(StandardCharsets.UTF_8));
+        String id = store.write(blob.canonicalBytes());
+        Files.write(store.pathForId(id), new byte[] {1, 2, 3});
+        assertThrows(InvalidObjectException.class, () -> store.read(id));
     }
 }
