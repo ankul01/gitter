@@ -9,7 +9,6 @@ import java.util.Optional;
 
 /**
  * Per-invocation IO and working directory; optional opened {@link Repository}.
- * 
  */
 public record CommandContext(Path cwd, PrintStream out, PrintStream err, Optional<Repository> repository) {
 
